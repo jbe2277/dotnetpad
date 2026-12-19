@@ -1,5 +1,13 @@
 ﻿# Changelog
 
+### Version 11.0.0.100 (Release)
+- Upgrade application to .NET 11.
+- Update to Microsoft.CodeAnalysis 5.12.0
+- Modernize the WPF shell and UI controls with a Windows 11-inspired style.
+- Refresh Windows packaging artwork.
+- Add font-based context menu icons.
+- Update System.Waf to version 8.3.0.
+
 ### Version 10.0.1.100 (Release)
 - Improve C# sample NullConditionalOperator
 - Fix PerformanceTrace and improve timing precision
