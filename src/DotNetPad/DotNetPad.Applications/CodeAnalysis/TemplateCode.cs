@@ -10,7 +10,7 @@
             {
                 private static void Main()
                 {
-        
+                    
                 }
             }
             """;
@@ -27,7 +27,7 @@
             Namespace Sample
                 Module Program
                     Sub Main()
-            
+                        
                     End Sub
                 End Module
             End Namespace
