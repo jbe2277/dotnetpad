@@ -32,8 +32,16 @@
         
         <DataGrid.ContextMenu>
             <ContextMenu>
-                <MenuItem Header="Goto Error" Command="{Binding GotoErrorCommand}" FontWeight="SemiBold"/>
-                <MenuItem Header="Copy" Command="{Binding CopyErrorCommand}"/>
+                <MenuItem Header="Goto Error" Command="{Binding GotoErrorCommand}" FontWeight="SemiBold">
+                    <MenuItem.Icon>
+                        <TextBlock Text="&#xE8AD;" Style="{StaticResource MenuItemIcon}" FontWeight="Normal"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="Copy" Command="{Binding CopyErrorCommand}">
+                    <MenuItem.Icon>
+                        <TextBlock Text="&#xE8C8;" Style="{StaticResource MenuItemIcon}"/>
+                    </MenuItem.Icon>
+                </MenuItem>
             </ContextMenu>
         </DataGrid.ContextMenu>
     </DataGrid>

@@ -11,11 +11,27 @@
     <ctrl:CodeEditor x:Name="codeEditor" WorkspaceService="{Binding WorkspaceService}" DocumentFile="{Binding DocumentFile}" ShowLineNumbers="True">
         <ctrl:CodeEditor.ContextMenu>
             <ContextMenu>
-                <MenuItem Header="Find" Command="Find"/>
+                <MenuItem Header="Find" Command="Find">
+                    <MenuItem.Icon>
+                        <TextBlock Text="&#xE721;" Style="{StaticResource MenuItemIcon}"/>
+                    </MenuItem.Icon>
+                </MenuItem>
                 <Separator/>
-                <MenuItem Header="Cut" Command="Cut" Icon="{StaticResource CutImage}"/>
-                <MenuItem Header="Copy" Command="Copy" Icon="{StaticResource CopyImage}"/>
-                <MenuItem Header="Paste" Command="Paste" Icon="{StaticResource PasteImage}"/>
+                <MenuItem Header="Cut" Command="Cut">
+                    <MenuItem.Icon>
+                        <TextBlock Text="&#xE8C6;" Style="{StaticResource MenuItemIcon}"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="Copy" Command="Copy">
+                    <MenuItem.Icon>
+                        <TextBlock Text="&#xE8C8;" Style="{StaticResource MenuItemIcon}"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="Paste" Command="Paste">
+                    <MenuItem.Icon>
+                        <TextBlock Text="&#xE77F;" Style="{StaticResource MenuItemIcon}"/>
+                    </MenuItem.Icon>
+                </MenuItem>
             </ContextMenu>
         </ctrl:CodeEditor.ContextMenu>
     </ctrl:CodeEditor>
