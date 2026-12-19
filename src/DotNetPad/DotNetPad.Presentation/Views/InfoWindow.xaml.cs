@@ -12,7 +12,7 @@ public partial class InfoWindow : IInfoView
 
         using var stream = Application.GetResourceStream(new Uri("/Resources/Images/DotNetPad.ico", UriKind.Relative)).Stream;
         var decoder = BitmapDecoder.Create(stream, BitmapCreateOptions.DelayCreation, BitmapCacheOption.OnDemand);
-        var frame = decoder.Frames.Where(f => f.Width < 300).OrderBy(f => f.Width).LastOrDefault();
+        var frame = decoder.Frames.Where(f => f.Width < 200).OrderBy(f => f.Width).LastOrDefault();
         applicationImage.Source = frame;
     }
 
