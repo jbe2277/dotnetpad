@@ -159,8 +159,7 @@
 
                 <Button Command="{Binding InfoCommand}" Content="Info" Style="{StaticResource MenuButton}"/>
 
-                <Button x:Name="moreButton" Content="&#xE712;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" ToolTip="More" 
-                        Click="MoreButtonClick" Style="{StaticResource MenuButton}"/>
+                <Button x:Name="moreButton" Content="&#xE712;" ToolTip="More" Click="MoreButtonClick" Style="{StaticResource IconButton}" Width="40" Height="32" Margin="2,0"/>
                 <ctrl:Flyout x:Name="morePopup" PlacementTarget="{Binding ElementName=moreButton}" Placement="Bottom" 
                              HorizontalFlyoutAlignment="Right" HorizontalOffset="-8">
                     <Border Style="{StaticResource FlyoutBorder}">
@@ -211,9 +210,7 @@
                                     </TextBlock>
                                     <Button Command="{Binding DataContext.FileService.CloseCommand, ElementName=rootContainer}"
                                         Visibility="{Binding IsSelected, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type TabItem}}, Converter={x:Static waf:BoolToVisibilityConverter.Default}}"
-                                        Width="24" Height="24" Padding="0" Margin="6,0,0,0" Style="{StaticResource SubtleButton}">
-                                        <Path Data="M 0,0 L 8,8 M 8,0 L 0,8" StrokeThickness="1.2" Stroke="{StaticResource DarkForeground}"/>
-                                    </Button>
+                                        Content="&#xE711;" FontSize="10" Width="24" Height="24" Margin="6,0,0,0" Style="{StaticResource IconButton}"/>
                                 </StackPanel>
                             </DataTemplate>
                         </Setter.Value>

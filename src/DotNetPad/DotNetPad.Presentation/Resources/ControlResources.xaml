@@ -3,6 +3,15 @@
 
     <Style x:Key="HeaderLabel" TargetType="Label" BasedOn="{StaticResource {x:Type Label}}">
         <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="Foreground" Value="{StaticResource DarkForeground}"/>
+    </Style>
+
+    <Style x:Key="DialogFooter" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource DarkBackground}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource DarkBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="0,1,0,0"/>
+        <Setter Property="Padding" Value="12"/>
     </Style>
 
     <Style TargetType="{x:Type DataGrid}">
@@ -11,8 +20,27 @@
         <Setter Property="CanUserDeleteRows" Value="False"/>
         <Setter Property="CanUserReorderColumns" Value="False"/>
         <Setter Property="HeadersVisibility" Value="Column"/>
-        <Setter Property="HorizontalGridLinesBrush" Value="LightGray"/>
-        <Setter Property="VerticalGridLinesBrush" Value="LightGray"/>
+        <Setter Property="GridLinesVisibility" Value="None"/>
+        <Setter Property="Foreground" Value="{StaticResource DarkForeground}"/>
+    </Style>
+
+    <Style TargetType="{x:Type DataGridRow}">
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource SubtleHoverBackground}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="{x:Type DataGridCell}">
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Style.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="{StaticResource SubtleHoverBackground}"/>
+                <Setter Property="Foreground" Value="{StaticResource DarkForeground}"/>
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <Style x:Key="TextCellElementStyle" TargetType="{x:Type TextBlock}">
@@ -32,6 +60,57 @@
                 <DropShadowEffect BlurRadius="16" ShadowDepth="4" Direction="270" Opacity="0.14"/>
             </Setter.Value>
         </Setter>
+    </Style>
+
+    <!-- Simple context menu with Windows 11 look; submenus are not supported. -->
+    <Style TargetType="ContextMenu">
+        <Setter Property="HorizontalOffset" Value="-8"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContextMenu">
+                    <Border Style="{StaticResource FlyoutBorder}">
+                        <ItemsPresenter Margin="4,0" KeyboardNavigation.DirectionalNavigation="Cycle"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Resources>
+            <Style TargetType="MenuItem">
+                <Setter Property="Foreground" Value="{StaticResource DarkForeground}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="MenuItem">
+                            <Border x:Name="border" Background="Transparent" CornerRadius="4" Height="32" MinWidth="160" Margin="0,1">
+                                <Grid ColumnDefinitions="Auto,*,Auto" Margin="12,0">
+                                    <ContentPresenter x:Name="icon" ContentSource="Icon" Width="16" Height="16" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                    <ContentPresenter Grid.Column="1" ContentSource="Header" RecognizesAccessKey="True" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="2" Text="{TemplateBinding InputGestureText}" Margin="24,0,0,0" VerticalAlignment="Center"
+                                               Foreground="{StaticResource SubtlePressedForeground}"/>
+                                </Grid>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsHighlighted" Value="True">
+                                    <Setter Property="Background" TargetName="border" Value="{StaticResource SubtleHoverBackground}"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="TextElement.Foreground" TargetName="border" Value="{StaticResource DisabledForeground}"/>
+                                    <Setter Property="Opacity" TargetName="icon" Value="0.5"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="Separator">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Separator">
+                            <Border Height="1" Margin="-4,3" Background="{StaticResource DarkBorderBrush}"/>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </Style.Resources>
     </Style>
 
 </ResourceDictionary>
