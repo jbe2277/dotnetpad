@@ -19,4 +19,19 @@
         <Setter Property="Padding" Value="4,2,4,3"/>
     </Style>
 
+    <!-- The margin leaves room for the shadow; use HorizontalOffset="-8" on the Flyout to compensate. -->
+    <Style x:Key="FlyoutBorder" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource FlyoutBackground}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource DarkBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Padding" Value="0,3"/>
+        <Setter Property="Margin" Value="8,2,8,12"/>
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect BlurRadius="16" ShadowDepth="4" Direction="270" Opacity="0.14"/>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
 </ResourceDictionary>

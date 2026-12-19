@@ -26,7 +26,7 @@
         <KeyBinding Command="{Binding GarbageCollectorCommand}" Key="G" Modifiers="Control+Shift"/>
     </Window.InputBindings>
 
-    <Grid x:Name="rootContainer">
+    <Grid x:Name="rootContainer" Background="{StaticResource DarkBackground}" TextElement.Foreground="{StaticResource DarkForeground}" UseLayoutRounding="True">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
@@ -35,21 +35,21 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <Grid ColumnDefinitions="*,Auto,*" Background="{StaticResource DarkBackground}" UseLayoutRounding="True">
-            <StackPanel Grid.Column="0" Background="{StaticResource DarkBorderBrush}" Orientation="Horizontal" HorizontalAlignment="Left">
+        <Grid ColumnDefinitions="*,Auto,*" Margin="4">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
                 <Button x:Name="newFileButton" Click="NewFileButtonClick" Content="New" Style="{StaticResource MenuButton}"/>
-                <ctrl:Flyout x:Name="newFilePopup" PlacementTarget="{Binding ElementName=newFileButton}" Placement="Bottom"
-                                Opened="NewFilePopupOpened">
-                    <Border Background="{StaticResource DarkBackground}">
-                        <StackPanel Background="{StaticResource DarkBorderBrush}">
+                <ctrl:Flyout x:Name="newFilePopup" PlacementTarget="{Binding ElementName=newFileButton}" Placement="Bottom" HorizontalOffset="-8"
+                             Opened="NewFilePopupOpened">
+                    <Border Style="{StaticResource FlyoutBorder}">
+                        <StackPanel Width="200">
                             <Button Command="{Binding FileService.NewCSharpCommand}" Click="CloseFilePopup"
-                                    Content="New C# File" Width="150" Margin="0,1,0,1" Style="{StaticResource VerticalMenuButton}"/>
+                                    Content="New C# File" Style="{StaticResource VerticalMenuButton}"/>
                             <Button Command="{Binding FileService.NewVisualBasicCommand}" Click="CloseFilePopup"
-                                    Content="New VB File" Width="150" Style="{StaticResource VerticalMenuButton}"/>
+                                    Content="New VB File" Style="{StaticResource VerticalMenuButton}"/>
                             <Button Command="{Binding FileService.NewCSharpFromClipboardCommand}" Click="CloseFilePopup"
-                                    Content="New C# from Clipboard" Width="150" Style="{StaticResource VerticalMenuButton}"/>
+                                    Content="New C# from Clipboard" Style="{StaticResource VerticalMenuButton}"/>
                             <Button Command="{Binding FileService.NewVisualBasicFromClipboardCommand}" Click="CloseFilePopup" 
-                                    Content="New VB from Clipboard" Width="150" Margin="0" Style="{StaticResource VerticalMenuButton}"/>
+                                    Content="New VB from Clipboard" Style="{StaticResource VerticalMenuButton}"/>
                         </StackPanel>
                     </Border>
                 </ctrl:Flyout>
@@ -57,30 +57,30 @@
                 <Button Command="{Binding FileService.SaveCommand}" Content="Save" Style="{StaticResource MenuButton}"/>
             </StackPanel>
 
-            <Grid Grid.Column="1" Background="{StaticResource DarkBorderBrush}" HorizontalAlignment="Center">
-                <Button Command="{Binding StopCommand}" Content="Stop" Margin="1,0" Style="{StaticResource MenuButton}"
+            <Grid Grid.Column="1">
+                <Button Command="{Binding StopCommand}" Content="Stop" Style="{StaticResource MenuButton}"
                         Visibility="{Binding IsScriptRunning, Converter={x:Static waf:BoolToVisibilityConverter.Default}}" ctrl:IconInfo.Icon="{StaticResource StopImage}"/>
-                <Button Command="{Binding StartCommand}" Content="Start" Margin="1,0" Style="{StaticResource MenuButton}"
+                <Button Command="{Binding StartCommand}" Content="Start" Style="{StaticResource MenuButton}"
                         Visibility="{Binding IsScriptRunning, Converter={x:Static waf:BoolToVisibilityConverter.Default}, ConverterParameter=invert}" ctrl:IconInfo.Icon="{StaticResource StartImage}"/>
             </Grid>
 
-            <StackPanel Grid.Column="2" Background="{StaticResource DarkBorderBrush}" Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Command="{Binding FormatDocumentCommand}" Content="Format" Style="{StaticResource MenuButton}" Margin="1,0"/>
-                <Button x:Name="samplesButton" Content="Samples" Click="SamplesButtonClick" Style="{StaticResource MenuButton}" Margin="0,0,1,0"/>
-                <ctrl:Flyout x:Name="samplesPopup" PlacementTarget="{Binding ElementName=samplesButton}" Placement="Bottom" HorizontalOffset="-160">
-                    <Border Background="{StaticResource DarkBackground}">
-                        <Grid ColumnDefinitions="160,74,73" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" Background="{StaticResource DarkBorderBrush}">
+            <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Command="{Binding FormatDocumentCommand}" Content="Format" Style="{StaticResource MenuButton}"/>
+                <Button x:Name="samplesButton" Content="Samples" Click="SamplesButtonClick" Style="{StaticResource MenuButton}"/>
+                <ctrl:Flyout x:Name="samplesPopup" PlacementTarget="{Binding ElementName=samplesButton}" Placement="Bottom" 
+                             HorizontalFlyoutAlignment="Right" HorizontalOffset="-8">
+                    <Border Style="{StaticResource FlyoutBorder}">
+                        <Grid ColumnDefinitions="Auto,Auto,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" Margin="4,0">
                             <Grid.Resources>
                                 <Style TargetType="Label">
                                     <Setter Property="Foreground" Value="{StaticResource DarkForeground}"/>
-                                    <Setter Property="Background" Value="{StaticResource DarkBackground}"/>
                                     <Setter Property="VerticalContentAlignment" Value="Center"/>
-                                    <Setter Property="Padding" Value="7,0"/>
-                                    <Setter Property="Margin" Value="0.5"/>
+                                    <Setter Property="Padding" Value="8,0,16,0"/>
                                 </Style>
                                 <Style TargetType="Button" BasedOn="{StaticResource MenuButton}">
-                                    <Setter Property="Margin" Value="0.5"/>
-                                    <Setter Property="Height" Value="23"/>
+                                    <Setter Property="Margin" Value="1"/>
+                                    <Setter Property="Height" Value="28"/>
+                                    <Setter Property="MinWidth" Value="64"/>
                                 </Style>
                             </Grid.Resources>
 
@@ -120,13 +120,11 @@
                             <Button Grid.Column="1" Grid.Row="4" Command="{Binding FileService.NewCSharpCommand}" Content="C# 7"
                                     CommandParameter="{Binding CSharpSampleService.LocalFunctions}"
                                     Click="CloseSamplesPopup"/>
-                            <Button Grid.Column="2" Grid.Row="4" IsEnabled="False"/>
 
                             <Label Grid.Row="5" Content="Pattern matching"/>
                             <Button Grid.Column="1" Grid.Row="5" Command="{Binding FileService.NewCSharpCommand}" Content="C# 7"
                                     CommandParameter="{Binding CSharpSampleService.PatternMatching}"
                                     Click="CloseSamplesPopup"/>
-                            <Button Grid.Column="2" Grid.Row="5" IsEnabled="False"/>
 
                             <Label Grid.Row="6" Content="Tuples"/>
                             <Button Grid.Column="1" Grid.Row="6" Command="{Binding FileService.NewCSharpCommand}" Content="C# 7"
@@ -140,53 +138,70 @@
                             <Button Grid.Column="1" Grid.Row="7" Command="{Binding FileService.NewCSharpCommand}" Content="C# 7"
                                     CommandParameter="{Binding CSharpSampleService.OutVariables}"
                                     Click="CloseSamplesPopup"/>
-                            <Button Grid.Column="2" Grid.Row="7" IsEnabled="False"/>
 
                             <Label Grid.Row="8" Content="Nullable Reference Types"/>
                             <Button Grid.Column="1" Grid.Row="8" Command="{Binding FileService.NewCSharpCommand}" Content="C# 8"
                                     CommandParameter="{Binding CSharpSampleService.NullableReferenceTypes}"
                                     Click="CloseSamplesPopup"/>
-                            <Button Grid.Column="2" Grid.Row="8" IsEnabled="False"/>
 
                             <Label Grid.Row="9" Content="Switch Expression"/>
                             <Button Grid.Column="1" Grid.Row="9" Command="{Binding FileService.NewCSharpCommand}" Content="C# 8"
                                     CommandParameter="{Binding CSharpSampleService.SwitchExpression}"
                                     Click="CloseSamplesPopup"/>
-                            <Button Grid.Column="2" Grid.Row="9" IsEnabled="False"/>
 
                             <Label Grid.Row="10" Content="Record"/>
                             <Button Grid.Column="1" Grid.Row="10" Command="{Binding FileService.NewCSharpCommand}" Content="C# 9"
                                     CommandParameter="{Binding CSharpSampleService.Record}"
                                     Click="CloseSamplesPopup"/>
-                            <Button Grid.Column="2" Grid.Row="10" IsEnabled="False"/>
                         </Grid>
                     </Border>
                 </ctrl:Flyout>
 
                 <Button Command="{Binding InfoCommand}" Content="Info" Style="{StaticResource MenuButton}"/>
 
-                <Button x:Name="moreButton" Content=". . ." Click="MoreButtonClick" Style="{StaticResource MenuButton}" Margin="0"/>
-                <ctrl:Flyout x:Name="morePopup" PlacementTarget="{Binding ElementName=moreButton}" Placement="Bottom" HorizontalOffset="-77">
-                    <Border Background="{StaticResource DarkBackground}">
-                        <StackPanel Background="{StaticResource DarkBorderBrush}">
+                <Button x:Name="moreButton" Content="&#xE712;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" ToolTip="More" 
+                        Click="MoreButtonClick" Style="{StaticResource MenuButton}"/>
+                <ctrl:Flyout x:Name="morePopup" PlacementTarget="{Binding ElementName=moreButton}" Placement="Bottom" 
+                             HorizontalFlyoutAlignment="Right" HorizontalOffset="-8">
+                    <Border Style="{StaticResource FlyoutBorder}">
+                        <StackPanel Width="200">
                             <Button Command="{Binding FileService.SaveAsCommand}" Content="Save As" 
-                                    Width="150" Margin="0,1,0,1" Style="{StaticResource VerticalMenuButton}"/>
+                                    Style="{StaticResource VerticalMenuButton}"/>
                             <Button Command="{Binding FileService.CloseAllCommand}" Content="Close All Documents" 
-                                    Click="CloseMorePopup" Width="150" Margin="0" Style="{StaticResource VerticalMenuButton}"/>
+                                    Click="CloseMorePopup" Style="{StaticResource VerticalMenuButton}"/>
                         </StackPanel>
                     </Border>
                 </ctrl:Flyout>
             </StackPanel>
         </Grid>
 
-        <TabControl Grid.Row="1" ItemsSource="{Binding DocumentDataModels}" SelectedItem="{Binding ActiveDocumentDataModel}" Margin="0,2,0,0" Padding="0" BorderThickness="0,1,0,0">
+        <TabControl Grid.Row="1" ItemsSource="{Binding DocumentDataModels}" SelectedItem="{Binding ActiveDocumentDataModel}" Padding="0" BorderThickness="0"
+                    Background="{StaticResource LightBackground}">
             <TabControl.ItemContainerStyle>
                 <Style TargetType="TabItem">
+                    <Setter Property="Foreground" Value="{StaticResource DarkForeground}"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="TabItem">
+                                <Border x:Name="border" Background="Transparent" CornerRadius="6,6,0,0" Height="32" Padding="12,0,6,0" Margin="2,0">
+                                    <ContentPresenter ContentSource="Header" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" TargetName="border" Value="{StaticResource SubtleHoverBackground}"/>
+                                    </Trigger>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" TargetName="border" Value="{StaticResource LightBackground}"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
                     <Setter Property="HeaderTemplate">
                         <Setter.Value>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock VerticalAlignment="Center" Margin="5,0" ToolTip="{Binding DocumentFile.FileName}">
+                                    <TextBlock VerticalAlignment="Center" ToolTip="{Binding DocumentFile.FileName}">
                                         <TextBlock.Text>
                                             <MultiBinding Converter="{x:Static c:TabFileNameConverter.Default}">
                                                 <Binding Path="DocumentFile.FileName"/>
@@ -196,8 +211,8 @@
                                     </TextBlock>
                                     <Button Command="{Binding DataContext.FileService.CloseCommand, ElementName=rootContainer}"
                                         Visibility="{Binding IsSelected, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type TabItem}}, Converter={x:Static waf:BoolToVisibilityConverter.Default}}"
-                                        Width="16" Height="16" Margin="0,1,0,0" Background="Transparent" BorderBrush="Transparent">
-                                        <Path Data="M 0,0 L 7,7 M 7,0 L 0,7" StrokeThickness="2" Stroke="Gray"/>
+                                        Width="24" Height="24" Padding="0" Margin="6,0,0,0" Style="{StaticResource SubtleButton}">
+                                        <Path Data="M 0,0 L 8,8 M 8,0 L 0,8" StrokeThickness="1.2" Stroke="{StaticResource DarkForeground}"/>
                                     </Button>
                                 </StackPanel>
                             </DataTemplate>
@@ -224,8 +239,7 @@
             </TabControl.ItemContainerStyle>
         </TabControl>
 
-        <GridSplitter Grid.Row="2" Background="{StaticResource DarkBackground}" BorderBrush="{StaticResource DarkBorderBrush}" BorderThickness="0,1"
-                      Height="6" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"/>
+        <GridSplitter Grid.Row="2" Background="{StaticResource DarkBackground}" Height="5" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"/>
 
         <ContentControl Grid.Row="3" Content="{Binding OutputView}" Visibility="{Binding IsOutputViewVisible, Converter={x:Static waf:BoolToVisibilityConverter.Default}}" 
                         Focusable="False"/>
@@ -233,27 +247,25 @@
         <ContentControl Grid.Row="3" Content="{Binding ErrorListView}" Visibility="{Binding IsErrorListViewVisible, Converter={x:Static waf:BoolToVisibilityConverter.Default}}"
                         Focusable="False"/>
 
-        <Border Grid.Row="4" TextElement.Foreground="{StaticResource DarkForeground}" Background="{StaticResource DarkBackground}">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="30"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="10"/>
-                    <ColumnDefinition Width="65"/>
-                    <ColumnDefinition Width="10"/>
-                    <ColumnDefinition Width="65"/>
-                    <ColumnDefinition Width="10"/>
-                </Grid.ColumnDefinitions>
+        <Grid Grid.Row="4" Margin="4,2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="30"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="65"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="65"/>
+                <ColumnDefinition Width="10"/>
+            </Grid.ColumnDefinitions>
 
-                <StackPanel DockPanel.Dock="Left" Background="{StaticResource DarkBorderBrush}" Orientation="Horizontal" HorizontalAlignment="Left">
-                    <ToggleButton Content="Error List" IsChecked="{Binding IsErrorListViewVisible}" Height="25" Style="{StaticResource MenuButton}"/>
-                    <ToggleButton Content="Output" IsChecked="{Binding IsOutputViewVisible}" Height="25" Style="{StaticResource MenuButton}"/>
-                </StackPanel>
-                <TextBlock Text="{Binding StatusText}" Grid.Column="2" Margin="3" VerticalAlignment="Center"/>
-                <TextBlock Text="{Binding ShellService.Line, StringFormat=Ln {0}}" Grid.Column="4" Margin="3" VerticalAlignment="Center"/>
-                <TextBlock Text="{Binding ShellService.Column, StringFormat=Co {0}}" Grid.Column="6" Margin="3" VerticalAlignment="Center"/>
-            </Grid>
-        </Border>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                <ToggleButton Content="Error List" IsChecked="{Binding IsErrorListViewVisible}" Height="28" Style="{StaticResource MenuButton}"/>
+                <ToggleButton Content="Output" IsChecked="{Binding IsOutputViewVisible}" Height="28" Style="{StaticResource MenuButton}"/>
+            </StackPanel>
+            <TextBlock Text="{Binding StatusText}" Grid.Column="2" Margin="3" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding ShellService.Line, StringFormat=Ln {0}}" Grid.Column="4" Margin="3" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding ShellService.Column, StringFormat=Co {0}}" Grid.Column="6" Margin="3" VerticalAlignment="Center"/>
+        </Grid>
     </Grid>
 </Window>

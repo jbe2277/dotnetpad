@@ -5,22 +5,25 @@
 
     <SolidColorBrush x:Key="LightBackground" Color="{StaticResource {x:Static SystemColors.ControlLightLightColorKey}}"/>
 
-    <SolidColorBrush x:Key="LightForeground" Color="{StaticResource {x:Static SystemColors.ControlTextColorKey}}"/>
-
 
     <SolidColorBrush x:Key="DefaultBackground" Color="{StaticResource {x:Static SystemColors.ControlColorKey}}"/>
 
 
-    <SolidColorBrush x:Key="DarkForeground" Color="{StaticResource {x:Static SystemColors.ControlTextColorKey}}"/>
+    <!-- Windows 11 light theme colors -->
+    <SolidColorBrush x:Key="DarkForeground" Color="#FF1B1B1B"/>
 
-    <SolidColorBrush x:Key="DarkBackground" Color="#FFEEEEF2"/>
+    <SolidColorBrush x:Key="DarkBackground" Color="#FFF3F3F3"/>
 
-    <SolidColorBrush x:Key="DarkBorderBrush" Color="#FFCCCEDB"/>
+    <SolidColorBrush x:Key="DarkBorderBrush" Color="#FFE5E5E5"/>
+
+    <SolidColorBrush x:Key="FlyoutBackground" Color="#FFF9F9F9"/>
 
 
-    <SolidColorBrush x:Key="ActiveBackground" Color="{StaticResource {x:Static SystemColors.ActiveCaptionColorKey}}"/>
+    <SolidColorBrush x:Key="SubtleHoverBackground" Color="#0F000000"/>
 
-    <SolidColorBrush x:Key="ActiveForeground" Color="{StaticResource {x:Static SystemColors.ActiveCaptionTextColorKey}}"/>
+    <SolidColorBrush x:Key="SubtlePressedBackground" Color="#08000000"/>
+
+    <SolidColorBrush x:Key="SubtlePressedForeground" Color="#9E000000"/>
 
 
     <SolidColorBrush x:Key="DisabledForeground" Color="{StaticResource {x:Static SystemColors.GrayTextColorKey}}"/>
