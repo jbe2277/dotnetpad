@@ -7,17 +7,23 @@
     mc:Ignorable="d" d:DataContext="{d:DesignInstance dd:SampleSaveChangesViewModel, IsDesignTimeCreatable=True}"
     Icon="{StaticResource DotNetPadIcon}" Title="{Binding Title}" MinWidth="440" MinHeight="300" SizeToContent="WidthAndHeight" ShowInTaskbar="False">
 
-    <Grid ColumnDefinitions="*,Auto,Auto,Auto" RowDefinitions="Auto,*,Auto" Margin="11">
-        <Label Content="Save changes to the following items?" Padding="0" Grid.ColumnSpan="4" Style="{StaticResource HeaderLabel}" />
-
-        <Border BorderBrush="#828790" BorderThickness="1" Grid.ColumnSpan="4" Grid.Row="1" Margin="0,11,0,11">
-            <ScrollViewer Padding="4">
-                <ItemsControl ItemsSource="{Binding DocumentFiles}" DisplayMemberPath="FileName"/>
-            </ScrollViewer>
+    <DockPanel>
+        <Border DockPanel.Dock="Bottom" Style="{StaticResource DialogFooter}">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Command="{Binding YesCommand}" Content="_Yes" IsDefault="True" Style="{StaticResource DialogButton}"/>
+                <Button Command="{Binding NoCommand}" Content="_No" Style="{StaticResource DialogButton}"/>
+                <Button Content="_Cancel" IsCancel="True" Style="{StaticResource DialogButton}"/>
+            </StackPanel>
         </Border>
 
-        <Button Command="{Binding YesCommand}" Content="_Yes" IsDefault="True" Grid.Column="1" Grid.Row="2" Style="{StaticResource DialogButton}"/>
-        <Button Command="{Binding NoCommand}" Content="_No" Grid.Column="2" Grid.Row="2" Style="{StaticResource DialogButton}"/>
-        <Button Content="_Cancel" IsCancel="True" Grid.Column="3" Grid.Row="2" Style="{StaticResource DialogButton}"/>
-    </Grid>
+        <Grid RowDefinitions="Auto,*" Margin="12">
+            <Label Content="Save changes to the following items?" Padding="0" Style="{StaticResource HeaderLabel}" />
+
+            <Border BorderBrush="{StaticResource DarkBorderBrush}" BorderThickness="1" CornerRadius="4" Grid.Row="1" Margin="0,12,0,0">
+                <ScrollViewer Padding="8,4">
+                    <ItemsControl ItemsSource="{Binding DocumentFiles}" DisplayMemberPath="FileName" Foreground="{StaticResource DarkForeground}"/>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </DockPanel>
 </Window>

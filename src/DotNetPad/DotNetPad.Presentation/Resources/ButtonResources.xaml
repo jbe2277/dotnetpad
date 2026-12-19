@@ -3,9 +3,48 @@
                     xmlns:ctrl="clr-namespace:Waf.DotNetPad.Presentation.Controls">
 
     <Style x:Key="DialogButton" TargetType="Button">
-        <Setter Property="MinWidth" Value="75"/>
-        <Setter Property="MinHeight" Value="23"/>
-        <Setter Property="Margin" Value="11,11,0,0"/>
+        <Setter Property="MinWidth" Value="96"/>
+        <Setter Property="MinHeight" Value="28"/>
+        <Setter Property="Margin" Value="8,0,0,0"/>
+        <Setter Property="Padding" Value="11,0"/>
+        <Setter Property="Foreground" Value="{StaticResource DarkForeground}"/>
+        <Setter Property="Background" Value="{StaticResource LightBackground}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource DarkBorderBrush}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" 
+                            CornerRadius="4" SnapsToDevicePixels="True">
+                        <ContentPresenter x:Name="contentPresenter" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" Focusable="False"
+                                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" TargetName="border" Value="{StaticResource FlyoutBackground}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter Property="Background" TargetName="border" Value="{StaticResource DarkBackground}"/>
+                            <Setter Property="TextElement.Foreground" TargetName="contentPresenter" Value="{StaticResource SubtlePressedForeground}"/>
+                        </Trigger>
+                        <Trigger Property="IsDefault" Value="True">
+                            <Setter Property="Background" TargetName="border" Value="{DynamicResource {x:Static SystemColors.AccentColorDark1BrushKey}}"/>
+                            <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource {x:Static SystemColors.AccentColorDark1BrushKey}}"/>
+                            <Setter Property="TextElement.Foreground" TargetName="contentPresenter" Value="White"/>
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsDefault" Value="True"/>
+                                <Condition Property="IsMouseOver" Value="True"/>
+                            </MultiTrigger.Conditions>
+                            <Setter Property="Opacity" TargetName="border" Value="0.9"/>
+                        </MultiTrigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="TextElement.Foreground" TargetName="contentPresenter" Value="{StaticResource DisabledForeground}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
     
     <Style x:Key="SubtleButton" TargetType="ButtonBase">
@@ -20,7 +59,7 @@
                             <ContentPresenter x:Name="contentPresenter" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" Focusable="False"
                                               HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                             <Border x:Name="checkedIndicator" Width="16" Height="3" CornerRadius="1.5" Margin="0,0,0,1" VerticalAlignment="Bottom" Visibility="Collapsed"
-                                    Background="{DynamicResource {x:Static SystemColors.AccentColorBrushKey}}"/>
+                                    Background="{DynamicResource {x:Static SystemColors.AccentColorDark1BrushKey}}"/>
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
@@ -42,6 +81,16 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+    </Style>
+
+    <Style x:Key="IconButton" TargetType="ButtonBase" BasedOn="{StaticResource SubtleButton}">
+        <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Width" Value="28"/>
+        <Setter Property="Height" Value="28"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
     </Style>
 
     <Style x:Key="MenuButton" TargetType="ButtonBase" BasedOn="{StaticResource SubtleButton}">

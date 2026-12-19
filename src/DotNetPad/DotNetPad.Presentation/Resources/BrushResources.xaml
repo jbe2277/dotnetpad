@@ -6,9 +6,6 @@
     <SolidColorBrush x:Key="LightBackground" Color="{StaticResource {x:Static SystemColors.ControlLightLightColorKey}}"/>
 
 
-    <SolidColorBrush x:Key="DefaultBackground" Color="{StaticResource {x:Static SystemColors.ControlColorKey}}"/>
-
-
     <!-- Windows 11 light theme colors -->
     <SolidColorBrush x:Key="DarkForeground" Color="#FF1B1B1B"/>
 
