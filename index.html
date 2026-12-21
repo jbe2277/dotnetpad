@@ -6,13 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
     <title>Waf DotNetPad</title>
+    <meta name="description" content="Waf DotNetPad is a fast, simple code editor for C# and Visual Basic, with code completion, syntax highlighting, and interactive output.">
 
     <!-- Bootstrap -->
     <link href="css/bootstrap.min.css" rel="stylesheet">
     <link href="css/local.css" rel="stylesheet">
 </head>
 <body>
-    <nav class="navbar navbar-inverse navbar-fixed-top">
+    <nav class="navbar navbar-inverse navbar-fixed-top" aria-label="Main navigation">
         <div class="container">
             <div class="navbar-header">
                 <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
@@ -21,7 +22,7 @@
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
                 </button>
-                <a class="navbar-brand" href="#">Waf DotNetPad</a>
+                <a class="navbar-brand" href="index.html">Waf DotNetPad</a>
             </div>
             <div id="navbar" class="navbar-collapse collapse">
                 <ul class="nav navbar-nav">
@@ -37,25 +38,23 @@
     <div class="jumbotron">
         <div class="container">
             <h1>Waf DotNetPad</h1>
-            <p>The Waf DotNetPad is a simple and fast code editor that makes fun to program with C# or Visual Basic.</p>
-            <p><a class="btn btn-primary btn-lg" href="ms-windows-store://pdp/?ProductId=9PB8D09261JR&mode=mini" role="button">Run application &raquo;</a>&nbsp;&nbsp;&nbsp;<a class="btn btn-default btn-lg" href="https://www.microsoft.com/store/apps/9PB8D09261JR" role="button">Microsoft Store</a></p>
+            <p>Waf DotNetPad is a fast, simple code editor for C# and Visual Basic.</p>
+            <p><a class="btn btn-primary btn-lg" href="ms-windows-store://pdp/?ProductId=9PB8D09261JR&mode=mini" role="button">Run application &raquo;</a><a class="btn btn-default btn-lg" href="https://www.microsoft.com/store/apps/9PB8D09261JR" role="button">Microsoft Store</a></p>
         </div>
     </div>
 
-    <div class="container">
+    <main class="container">
         <div class="row featurette">
             <div class="col-md-5">
-                <h3 class="featurette-heading">Features</h3>
+                <h2 class="featurette-heading">Features</h2>
                 <ul>
-                    <li>.NET 10 Code editor for <a href="https://docs.microsoft.com/dotnet/csharp/whats-new/csharp-14">C# 14</a> and <a href="https://docs.microsoft.com/dotnet/visual-basic/getting-started/whats-new">Visual Basic 16.9</a>.</li>
-                    <li>Supports auto completion during programming.</li>
+                    <li>A .NET 11 code editor for <a href="https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-15">C# 15</a> and <a href="https://learn.microsoft.com/dotnet/visual-basic/getting-started/whats-new">Visual Basic 16.9</a>.</li>
+                    <li>Code completion as you type.</li>
                     <li>Background compilation for immediate feedback in the Error List.</li>
-                    <li>Provides smart syntax highlighting.</li>
-                    <li>Try out your code with the console Output window.</li>
+                    <li>Syntax highlighting and an Output window for trying your code.</li>
                 </ul>
-                <p><br/></p>
-                <h3>Code Samples</h3>
-                <p>The application comes with code samples that shows new language features of C# and Visual Basic.</p>
+                <h2>Code Samples</h2>
+                <p>Explore samples that demonstrate C# and Visual Basic language features.</p>
                 <ul>
                     <li>Record (C# 9)</li>
                     <li>Switch Expression (C# 8)</li>
@@ -69,25 +68,22 @@
                     <li>Auto-property initializers & getter-only auto-properties (C# 6 / VB 14)</li>
                     <li>String interpolation (C# 6 / VB 14)</li>
                 </ul>
-                <p><br /></p>
-                <h3>Related Applications</h3>
+                <h2>Related Applications</h2>
                 <ul>
                     <li><a href="https://jbe2277.github.io/DotNetApiBrowser/">Waf DotNetApiBrowser</a></li>
                 </ul>
-                <p><br /></p>
-                <h3>Used Components</h3>
+                <h2>Used Components</h2>
                 <ul>
                     <li><a href="https://github.com/dotnet/roslyn">Microsoft.CodeAnalysis</a> (Roslyn)</li>
                     <li><a href="http://www.avalonedit.net/">AvalonEdit</a></li>
                     <li><a href="https://github.com/jbe2277/waf">Win Application Framework (WAF)</a></li>
                 </ul>
-                <p><br /></p>
             </div>
             <div class="col-md-7">
-                <img class="featurette-image img-responsive center-block" title="Waf DotNetPad" alt="Waf DotNetPad" src="images/dotnetpad.png">
+                <img class="featurette-image img-responsive center-block" alt="Waf DotNetPad editor showing C# code completion and program output" src="images/dotnetpad.png">
             </div>
         </div>
-    </div>
+    </main>
 
     <!-- Placed at the end of the document so the pages load faster -->
     <script src="js/jquery.min.js"></script>

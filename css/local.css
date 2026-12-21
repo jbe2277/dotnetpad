@@ -26,6 +26,18 @@ li {
     margin-bottom: 25px;
 }
 
+.jumbotron .btn + .btn {
+    margin-left: 8px;
+}
+
+main h2 {
+    margin-top: 30px;
+}
+
+main h2.featurette-heading {
+    margin-top: 20px;
+}
+
 @media only screen and (max-width: 767px) {
     .jumbotron {
         margin-bottom: 10px;
@@ -33,6 +45,6 @@ li {
     }
 
     .jumbotron h1 {
-        display: none;
+        font-size: 36px;
     }
 }
